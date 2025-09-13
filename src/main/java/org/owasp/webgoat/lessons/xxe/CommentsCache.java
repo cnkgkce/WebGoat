@@ -97,10 +97,9 @@ public class CommentsCache {
     var jc = JAXBContext.newInstance(Comment.class);
     var xif = XMLInputFactory.newInstance();
 
-    if (webSession.isSecurityEnabled()) {
-      xif.setProperty(XMLConstants.ACCESS_EXTERNAL_DTD, ""); // Compliant
-      xif.setProperty(XMLConstants.ACCESS_EXTERNAL_SCHEMA, ""); // compliant
-    }
+    // Always disable external entities and DTDs to prevent XXE
+    xif.setProperty(XMLConstants.ACCESS_EXTERNAL_DTD, ""); // Compliant: always set
+    xif.setProperty(XMLConstants.ACCESS_EXTERNAL_SCHEMA, ""); // Compliant: always set
 
     var xsr = xif.createXMLStreamReader(new StringReader(xml));
 
